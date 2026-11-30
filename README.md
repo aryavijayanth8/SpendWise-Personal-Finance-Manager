@@ -1,366 +1,170 @@
-<<<<<<< HEAD
-# SpendWise: Your money. Your clarity.
+﻿# SpendWise — Your money. Your clarity.
 
-A complete, database-backed personal finance management desktop workstation built for a second-year AIML engineering college project.
+SpendWise is a Java-based personal finance manager built as a collaborative academic project. It helps users record income and expenses, organize transactions by category, set monthly budgets, and review their cash flow through reports and spending insights.
 
-**Tagline**: *Your money. Your clarity.*  
-**Stack**: Java 21 LTS, Java Swing, JDBC, MySQL 8, Maven, JUnit 5, FlatLaf, JFreeChart, Git.
+The project includes a Java Swing desktop application and a lightweight local web dashboard backed by MySQL.
 
----
+## Project highlights
 
-## 1. Architecture & Design Principles
+- **Income and expense tracking** with transaction dates, categories, descriptions, and INR amounts.
+- **Category management** for income and expense types.
+- **Monthly budgeting** with overall and category-specific limits and budget progress indicators.
+- **Financial dashboard and reports** for income, expenses, savings, category breakdowns, and month-wise comparisons.
+- **Spending insights** including rule-based unusual-spending detection, expense forecasting, and a what-if simulator.
+- **CSV export** for working with financial records outside the application.
+- **Desktop interface** built with Java Swing, FlatLaf, and JFreeChart.
+- **Local web dashboard** for viewing monthly totals, reviewing transactions, and adding a transaction from a browser.
+- **Database integrity** enforced with MySQL constraints, foreign keys, and parameterized JDBC queries.
 
-SpendWise follows a strict three-tier layered architecture with clean separation of concerns:
-- **Presentation Layer (`com.spendwise.ui`)**: Pure Java Swing with FlatLaf dark fintech look, Java2D vector-drawn icons, non-blocking asynchronous database operations via `SwingWorker`, and zero hardcoded demo data.
-- **Service Layer (`com.spendwise.service`)**: Strict input validation, explainable rule-based analytical intelligence (unusual spending spike detection, leap-year-aware forecasting, non-persistent what-if simulation), and custom domain exceptions.
-- **Data Access Layer (`com.spendwise.repository`, `com.spendwise.database`)**: Parameterized JDBC `PreparedStatement` queries, push-down SQL aggregations (`SUM`, `AVG`, `GROUP BY`, `HAVING`, `JOIN`), and complete prevention of SQL injection.
+## Technology stack
 
-```text
-spendwise/
-├── pom.xml
-├── README.md
-├── DEMO_SCRIPT.md
-├── VIVA_GUIDE.md
-├── database/
-│   ├── schema.sql
-│   └── sample_data.sql
-└── src/
-    ├── main/
-    │   ├── java/com/spendwise/
-    │   │   ├── Main.java
-    │   │   ├── database/
-    │   │   │   └── DatabaseConnection.java
-    │   │   ├── model/
-    │   │   │   ├── Budget.java
-    │   │   │   ├── BudgetStatus.java
-    │   │   │   ├── Category.java
-    │   │   │   ├── CategorySpending.java
-    │   │   │   ├── CategoryType.java
-    │   │   │   ├── MonthComparison.java
-    │   │   │   ├── MonthlySummary.java
-    │   │   │   ├── SimulatorResult.java
-    │   │   │   ├── SpendingForecast.java
-    │   │   │   ├── Transaction.java
-    │   │   │   ├── TransactionType.java
-    │   │   │   ├── UnusualSpendingInsight.java
-    │   │   │   └── User.java
-    │   │   ├── repository/
-    │   │   │   ├── BudgetRepository.java
-    │   │   │   ├── CategoryRepository.java
-    │   │   │   ├── JdbcBudgetRepository.java
-    │   │   │   ├── JdbcCategoryRepository.java
-    │   │   │   ├── JdbcReportRepository.java
-    │   │   │   ├── JdbcTransactionRepository.java
-    │   │   │   ├── ReportRepository.java
-    │   │   │   └── TransactionRepository.java
-    │   │   ├── service/
-    │   │   │   ├── BudgetService.java
-    │   │   │   ├── CategoryService.java
-    │   │   │   ├── DataAccessException.java
-    │   │   │   ├── ReportService.java
-    │   │   │   ├── SpendingAnalysisService.java
-    │   │   │   ├── TransactionService.java
-    │   │   │   └── ValidationException.java
-    │   │   ├── ui/
-    │   │   │   ├── MainFrame.java
-    │   │   │   ├── components/
-    │   │   │   │   ├── AsyncWorker.java
-    │   │   │   │   ├── ChartPanel.java
-    │   │   │   │   ├── ConfirmationDialog.java
-    │   │   │   │   ├── EmptyStatePanel.java
-    │   │   │   │   ├── LoadingPanel.java
-    │   │   │   │   ├── ProgressIndicator.java
-    │   │   │   │   ├── SectionHeader.java
-    │   │   │   │   ├── StyledButton.java
-    │   │   │   │   ├── StyledComboBox.java
-    │   │   │   │   ├── StyledTable.java
-    │   │   │   │   ├── StyledTextField.java
-    │   │   │   │   ├── SummaryCard.java
-    │   │   │   │   └── Toast.java
-    │   │   │   ├── screens/
-    │   │   │   │   ├── BaseScreen.java
-    │   │   │   │   ├── BudgetsScreen.java
-    │   │   │   │   ├── CategoriesScreen.java
-    │   │   │   │   ├── DashboardScreen.java
-    │   │   │   │   ├── ReportsScreen.java
-    │   │   │   │   ├── SettingsScreen.java
-    │   │   │   │   └── WelcomeScreen.java
-    │   │   │   └── theme/
-    │   │   │       ├── AppIcons.java
-    │   │   │       └── AppTheme.java
-    │   │   └── util/
-    │   │       └── MoneyUtil.java
-    │   └── resources/
-    │       ├── application.properties.example
-    │       └── application.properties (gitignored)
-    └── test/
-        ├── java/com/spendwise/
-        │   ├── database/DatabaseConnectionTest.java
-        │   ├── repository/RepositoryIntegrationTest.java
-        │   ├── service/
-        │   │   ├── ServiceUnitTest.java
-        │   │   └── fakes/
-        │   └── util/MoneyUtilTest.java
-        └── resources/
-            └── application.properties (gitignored)
-```
+| Area | Technology |
+| --- | --- |
+| Language | Java 21 |
+| Desktop UI | Java Swing, FlatLaf |
+| Charts | JFreeChart |
+| Database | MySQL 8, InnoDB |
+| Database connectivity | JDBC, MySQL Connector/J |
+| Build | Maven |
+| Testing | JUnit 5 |
+| Web dashboard | Java built-in `HttpServer`, HTML, CSS, JavaScript |
 
----
+## Architecture
 
-## 2. Entity-Relationship (ER) Diagram
-
-```mermaid
-erDiagram
-    users ||--o{ categories : "owns"
-    users ||--o{ transactions : "records"
-    users ||--o{ budgets : "defines"
-    categories ||--o{ transactions : "classifies (composite FK)"
-    categories ||--o{ budgets : "allocates"
-
-    users {
-        BIGINT user_id PK
-        VARCHAR username UK
-        VARCHAR password_hash
-        TIMESTAMP created_at
-    }
-
-    categories {
-        BIGINT category_id PK
-        BIGINT user_id FK
-        VARCHAR category_name
-        ENUM category_type
-        TIMESTAMP created_at
-    }
-
-    transactions {
-        BIGINT transaction_id PK
-        BIGINT user_id FK
-        BIGINT category_id FK
-        ENUM transaction_type
-        DECIMAL amount
-        DATE transaction_date
-        VARCHAR description
-        TIMESTAMP created_at
-    }
-
-    budgets {
-        BIGINT budget_id PK
-        BIGINT user_id FK
-        BIGINT category_id FK
-        INT budget_month
-        INT budget_year
-        DECIMAL budget_amount
-        BIGINT category_key UK
-        TIMESTAMP created_at
-    }
-```
-
----
-
-## 3. Class Diagram
-
-```mermaid
-classDiagram
-    class MoneyUtil {
-        +zero() BigDecimal
-        +of(BigDecimal) BigDecimal
-        +of(double) BigDecimal
-        +parse(String) BigDecimal
-        +formatRupees(BigDecimal) String
-    }
-
-    class DatabaseConnection {
-        +getConnection() Connection
-        +checkConnectivity() boolean
-        +setTestMode(boolean)
-    }
-
-    class CategoryRepository {
-        <<interface>>
-        +findById(Long) Optional~Category~
-        +findByUserId(Long) List~Category~
-        +save(Category) Category
-        +deleteById(Long) boolean
-        +countTransactions(Long) int
-    }
-
-    class TransactionRepository {
-        <<interface>>
-        +findById(Long) Optional~Transaction~
-        +findFiltered(...) List~Transaction~
-        +save(Transaction) Transaction
-        +deleteById(Long) boolean
-    }
-
-    class BudgetRepository {
-        <<interface>>
-        +findOverallBudget(Long, int, int) Optional~Budget~
-        +findCategoryBudget(Long, Long, int, int) Optional~Budget~
-        +save(Budget) Budget
-        +deleteById(Long) boolean
-    }
-
-    class ReportRepository {
-        <<interface>>
-        +getMonthlySummary(Long, int, int) MonthlySummary
-        +getCategorySpending(Long, int, int, CategoryType) List~CategorySpending~
-        +getMonthlyHistory(Long, int, LocalDate) List~MonthComparison~
-        +getBudgetStatuses(Long, int, int) List~BudgetStatus~
-        +getOverallBudgetStatus(Long, int, int) Optional~BudgetStatus~
-    }
-
-    class CategoryService {
-        -CategoryRepository categoryRepo
-        +createCategory(...) Category
-        +updateCategory(...) boolean
-        +deleteCategory(Long) boolean
-    }
-
-    class TransactionService {
-        -TransactionRepository txRepo
-        -CategoryRepository categoryRepo
-        +addTransaction(...) Transaction
-        +updateTransaction(...) boolean
-        +deleteTransaction(Long) boolean
-    }
-
-    class BudgetService {
-        -BudgetRepository budgetRepo
-        -CategoryRepository categoryRepo
-        +setOverallBudget(...) Budget
-        +setCategoryBudget(...) Budget
-        +deleteBudget(Long) boolean
-    }
-
-    class ReportService {
-        -ReportRepository reportRepo
-        +getMonthlySummary(...) MonthlySummary
-        +getCategorySpending(...) List~CategorySpending~
-        +getCategoryBudgetStatuses(...) List~BudgetStatus~
-    }
-
-    class SpendingAnalysisService {
-        -ReportRepository reportRepo
-        -CategoryRepository categoryRepo
-        +detectUnusualSpending(...) List~UnusualSpendingInsight~
-        +forecastMonthlySpending(...) SpendingForecast
-        +simulateSavings(...) SimulatorResult
-    }
-
-    CategoryService --> CategoryRepository
-    TransactionService --> TransactionRepository
-    TransactionService --> CategoryRepository
-    BudgetService --> BudgetRepository
-    BudgetService --> CategoryRepository
-    ReportService --> ReportRepository
-    SpendingAnalysisService --> ReportRepository
-    SpendingAnalysisService --> CategoryRepository
-```
-
----
-
-## 4. Database Design Decisions
-
-- **Single Local User & Relational Integrity**: A `users` table holds the default local user (`user_id = 1`). Every entity retains `user_id` so ownership checks and ER relationships remain normalized.
-- **Composite Type Integrity**: `categories` enforces `UNIQUE(category_id, category_type)`. The `transactions` table references `categories` via a composite foreign key `(category_id, transaction_type) REFERENCES categories(category_id, category_type)`. This guarantees that an EXPENSE transaction can never be linked to an INCOME category.
-- **Delete Policy (`ON DELETE RESTRICT`)**: Categories referenced by transactions cannot be deleted, preserving financial audit trails.
-- **Budget Uniqueness with NULLs**: Standard SQL allows multiple `NULL` values in unique indexes. To guarantee exactly one overall monthly budget (`category_id = NULL`), a stored generated column `category_key = IFNULL(category_id, 0)` is indexed under `UNIQUE(user_id, budget_year, budget_month, category_key)`.
-- **Monetary Precision**: All currency operations use MySQL `DECIMAL(12,2)` and Java `BigDecimal` with scale 2 and `RoundingMode.HALF_UP`, centralized in `MoneyUtil`. Indian rupee formatting applies lakh grouping (e.g. `Rs 1,23,456.00`).
-
----
-
-## 5. Feature Verification Checklist
-
-All features have been implemented, tested, and verified:
-
-- [x] Java 21, Swing, JDBC, MySQL 8, Maven architecture with zero external web frameworks
-- [x] Database schema with composite foreign keys, CHECK constraints, and generated columns
-- [x] Realistic 4-month sample data (July 2026 – October 2026) with Indian financial context
-- [x] Repositories using parameterized `PreparedStatement` only and push-down SQL aggregations
-- [x] Services with domain validation, custom exception hierarchy, and business logic
-- [x] Explainable rule-based unusual spending detection (baseline over same elapsed-day window)
-- [x] Month-end forecast with real calendar day counts and leap-year support
-- [x] Pure What-If Spending Simulator that never mutates the database
-- [x] FlatLaf dark fintech look and feel with Java2D vector-drawn icons (no emojis)
-- [x] Responsive GUI with database operations off the EDT via `SwingWorker`
-- [x] Full-window WelcomeScreen with custom brandmark and accessible toggle
-- [x] Interactive Dashboard with 4 KPI cards, JFreeChart pie/bar charts, and recent ledger table
-- [x] Transactions ledger with search, multi-field filters, and add/edit modals with validation
-- [x] Categories screen with tabbed view, live counts, and deletion blocking
-- [x] Budgets screen with overall cap card, category progress bars, and status labels
-- [x] Reports screen with summary cards, breakdown table, and CSV export via file chooser
-- [x] Settings screen with live database health check, animation toggle, and threshold editors
-- [x] Complete isolation of database credentials from git tracking
-
----
-
-## 6. Test Suite & Real Execution Results
+The codebase follows a layered structure so that the user interface, business rules, and persistence logic remain separated.
 
 ```text
-[INFO] -------------------------------------------------------
-[INFO]  T E S T S
-[INFO] -------------------------------------------------------
-[INFO] Running com.spendwise.database.DatabaseConnectionTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in com.spendwise.database.DatabaseConnectionTest
-[INFO] Running com.spendwise.repository.RepositoryIntegrationTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 s -- in com.spendwise.repository.RepositoryIntegrationTest
-[INFO] Running com.spendwise.util.MoneyUtilTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.spendwise.util.MoneyUtilTest
-[INFO] Running com.spendwise.service.ServiceUnitTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in com.spendwise.service.ServiceUnitTest
-[INFO] 
-[INFO] Results:
-[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
+Swing UI / Local Web Dashboard
+              |
+              v
+        Service Layer
+  validation, budgets, analytics
+              |
+              v
+       Repository Layer
+       JDBC / SQL queries
+              |
+              v
+          MySQL 8
 ```
 
-| Test Class | Scope | Tests Run | Result | Key Verified Behaviors |
-| :--- | :--- | :--- | :--- | :--- |
-| `DatabaseConnectionTest` | Integration | 2 | **Passed** | Live JDBC connection, connectivity validity check |
-| `RepositoryIntegrationTest` | Integration | 4 | **Passed** | Real CRUD against MySQL (`spendwise_test`), composite constraints, SQL aggregations |
-| `MoneyUtilTest` | Unit | 5 | **Passed** | Scale 2, `HALF_UP` rounding, string parsing, Indian lakh formatting |
-| `ServiceUnitTest` | Unit | 10 | **Passed** | Business validations, unusual spending baseline, leap-year forecast, simulator isolation, connection failure wrapping |
+- **Presentation:** `com.spendwise.ui` contains the Swing screens, reusable components, theme, and charts. `com.spendwise.server` contains the local web dashboard and its HTTP endpoints.
+- **Service:** `com.spendwise.service` contains transaction, category, budget, reporting, and spending-analysis logic.
+- **Data access:** `com.spendwise.repository` contains repository interfaces and JDBC implementations. `com.spendwise.database` manages database connections.
+- **Domain model:** `com.spendwise.model` contains the entities and result types used throughout the application.
 
----
+## Database design
 
-## 7. How to Setup and Run
+The SQL scripts are in `database/`:
 
-### Step 1: Database Setup
-Ensure MySQL 8 is running and initialize the database and user:
+- `schema.sql` creates the tables, constraints, and indexes.
+- `sample_data.sql` inserts sample records for a local demonstration.
+
+Some notable database decisions:
+
+- Transactions use a composite foreign key to ensure that a transaction's type matches its category type.
+- Category deletion is restricted when historical transactions depend on that category.
+- A generated `category_key` supports a unique constraint for both overall monthly budgets and category-specific budgets.
+- Amounts are stored as `DECIMAL`, and JDBC statements use parameters rather than concatenating user input into SQL.
+
+## Getting started
+
+### Prerequisites
+
+- JDK 21
+- Apache Maven 3.8 or later
+- MySQL 8.x
+
+Confirm Java and Maven are available:
+
 ```bash
-mysql -u root -p < database/schema.sql
-mysql -u root -p < database/sample_data.sql
+java -version
+mvn -version
 ```
 
-### Step 2: Configure Credentials
-Create `src/main/resources/application.properties` (or edit existing):
+### 1. Create the database
+
+Start MySQL and create the database:
+
+```sql
+CREATE DATABASE spendwise;
+```
+
+From the project root, import the schema and optional sample data (adjust the MySQL username if needed):
+
+```bash
+mysql -u root -p spendwise < database/schema.sql
+mysql -u root -p spendwise < database/sample_data.sql
+```
+
+### 2. Configure the database connection
+
+Copy `src/main/resources/application.properties.example` to `src/main/resources/application.properties` and update the credentials for your local MySQL installation:
+
 ```properties
 db.url=jdbc:mysql://localhost:3306/spendwise?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-db.user=spendwise_app
-db.password=YOUR_PASSWORD
+db.user=YOUR_MYSQL_USER
+db.password=YOUR_MYSQL_PASSWORD
 ```
 
-### Step 3: Compile and Test
+The real `application.properties` file is intentionally excluded from version control. Never commit personal database credentials.
+
+### 3. Build and test
+
 ```bash
 mvn clean test
 ```
 
-### Step 4: Run Application
+### 4. Run the desktop application
+
 ```bash
 mvn exec:java
 ```
-Or package and launch the standalone JAR:
+
+### 5. Run the web dashboard only
+
 ```bash
-mvn clean package
-java -jar target/spendwise-1.0.0.jar
+mvn exec:java -Dexec.args="--web"
 ```
 
----
+Then open `http://127.0.0.1:8080` in a browser. The web server is intended for local demonstration and binds to the loopback interface. Do not expose it to a public network: the demo interface does not provide user authentication.
 
-## 8. Presentation Resources
+## Repository structure
 
-- **Demo Script**: See [DEMO_SCRIPT.md](file:///Users/ashif/.gemini/antigravity/scratch/spendwise/DEMO_SCRIPT.md) for the complete 8-minute presentation script divided between both team members.
-- **Viva Preparation**: See [VIVA_GUIDE.md](file:///Users/ashif/.gemini/antigravity/scratch/spendwise/VIVA_GUIDE.md) for 40 detailed viva questions and answers, OOP table, and DBMS query mapping.
-=======
-# Spend_Wise
->>>>>>> 0a7dc99bd198d541d363d3c49084fe2898a310ef
+```text
+Spend_Wise/
+├── database/
+│   ├── schema.sql
+│   └── sample_data.sql
+├── src/
+│   ├── main/java/com/spendwise/
+│   │   ├── database/
+│   │   ├── model/
+│   │   ├── repository/
+│   │   ├── server/
+│   │   ├── service/
+│   │   ├── ui/
+│   │   └── util/
+│   ├── main/resources/
+│   │   └── application.properties.example
+│   └── test/java/com/spendwise/
+├── DEMO_SCRIPT.md
+├── VIVA_GUIDE.md
+├── pom.xml
+└── README.md
+```
+
+## Academic presentation resources
+
+- [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) — an 8-minute walkthrough and demonstration plan.
+- [`VIVA_GUIDE.md`](VIVA_GUIDE.md) — technical viva questions, architecture notes, and Java/DBMS concept mapping.
+
+## Collaboration and attribution
+
+SpendWise was developed collaboratively as an academic project. This portfolio repository is based on the team's original project repository, and the Git history is retained to preserve the original development record and contributor attribution. It should be understood as a team project, not represented as an entirely solo implementation.
+
+Original project repository: [AryaA2007/Spend_Wise](https://github.com/AryaA2007/Spend_Wise).
+
+## Scope and responsible use
+
+SpendWise is an educational project, not a banking platform or a source of professional financial advice. Use fictional sample data for demonstrations. Keep real financial data private, secure your local database, and do not expose the unauthenticated local web dashboard to the internet.

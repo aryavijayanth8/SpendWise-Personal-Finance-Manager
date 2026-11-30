@@ -42,6 +42,10 @@ public class Main {
         SpendWiseWebServer webServer = new SpendWiseWebServer(8080, categoryService, transactionService, budgetService, reportService, analysisService);
         webServer.start();
 
+        if (java.util.Arrays.asList(args).contains("--web")) {
+            return;
+        }
+
         SwingUtilities.invokeLater(() -> {
             AppTheme.setup();
 
